@@ -16,8 +16,10 @@ interface Post {
   legenda: string;
   tipo: 'Reels' | 'Post' | 'Story';
   tags: string[];
-  acaoData?: string; // Data da ação (reprovação, ajuste, aprovação)
-  acaoHora?: string; // Hora da ação
+  acaoData?: string;
+  acaoHora?: string;
+  categoria: 'Reels' | 'Carrousel' | 'Stories' | 'Card' | 'Foto';
+  dia: number; // Dia do mês para o calendário
 }
 
 const ClienteDashboard = () => {
@@ -29,6 +31,70 @@ const ClienteDashboard = () => {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [postDetailModalOpen, setPostDetailModalOpen] = useState(false);
   const [selectedPostIndex, setSelectedPostIndex] = useState(0);
+
+  // Gerar calendário do mês atual
+  const generateCalendar = () => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth();
+    
+    // Primeiro dia do mês
+    const firstDay = new Date(year, month, 1);
+    // Último dia do mês
+    const lastDay = new Date(year, month + 1, 0);
+    
+    // Dia da semana do primeiro dia (0 = Domingo, 1 = Segunda, etc.)
+    const firstDayOfWeek = firstDay.getDay();
+    // Ajustar para Segunda = 0
+    const startOffset = firstDayOfWeek === 0 ? 6 : firstDayOfWeek - 1;
+    
+    // Total de dias no mês
+    const daysInMonth = lastDay.getDate();
+    
+    // Calcular dias do mês anterior para preencher
+    const prevMonth = month === 0 ? 11 : month - 1;
+    const prevYear = month === 0 ? year - 1 : year;
+    const daysInPrevMonth = new Date(prevYear, prevMonth + 1, 0).getDate();
+    
+    const calendar: Array<{ day: number; isCurrentMonth: boolean; date: Date }> = [];
+    
+    // Adicionar dias do mês anterior
+    for (let i = startOffset - 1; i >= 0; i--) {
+      calendar.push({
+        day: daysInPrevMonth - i,
+        isCurrentMonth: false,
+        date: new Date(prevYear, prevMonth, daysInPrevMonth - i)
+      });
+    }
+    
+    // Adicionar dias do mês atual
+    for (let day = 1; day <= daysInMonth; day++) {
+      calendar.push({
+        day,
+        isCurrentMonth: true,
+        date: new Date(year, month, day)
+      });
+    }
+    
+    // Adicionar dias do próximo mês para completar 35 células (5 semanas)
+    const remainingCells = 35 - calendar.length;
+    for (let day = 1; day <= remainingCells; day++) {
+      const nextMonth = month === 11 ? 0 : month + 1;
+      const nextYear = month === 11 ? year + 1 : year;
+      calendar.push({
+        day,
+        isCurrentMonth: false,
+        date: new Date(nextYear, nextMonth, day)
+      });
+    }
+    
+    return calendar;
+  };
+
+  const calendarDays = generateCalendar();
+  const currentMonth = new Date().toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+  const monthName = new Date().toLocaleDateString('pt-BR', { month: 'long' });
+  const monthNameCapitalized = monthName.charAt(0).toUpperCase() + monthName.slice(1);
 
   const handleImageClick = (images: string[], index: number = 0) => {
     setSelectedImages(images);
@@ -61,63 +127,79 @@ const ClienteDashboard = () => {
     todos: { label: 'Todos os conteúdos', color: '#323232', bgColor: '#3232320D', bgSelected: 'rgba(50, 50, 50, 0.05)', count: 32 },
   };
 
+  const categoriaConfig = {
+    Reels: { label: 'Reels', color: '#2FA4E4' },
+    Carrousel: { label: 'Carrousel', color: '#B08943' },
+    Stories: { label: 'Stories', color: '#317113' },
+    Card: { label: 'Card', color: '#1A1A38' },
+    Foto: { label: 'Foto', color: '#4D41EA' },
+  };
+
   const posts: Post[] = [
     {
       id: '1',
       data: '01/04',
-      hora: '18h',
+      hora: '10:00am',
       diaSemana: 'Seg',
-      redeSocial: 'facebook',
+      redeSocial: 'instagram',
       status: 'em_aprovacao',
       imagem: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400',
       legenda: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
-      tipo: 'Reels',
+      tipo: 'Story',
       tags: ['Promocional', 'Trend'],
+      categoria: 'Stories',
+      dia: 1,
     },
     {
       id: '2',
       data: '01/04',
-      hora: '18h',
+      hora: '10:00am',
       diaSemana: 'Seg',
       redeSocial: 'facebook',
       status: 'em_aprovacao',
       imagem: 'https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=400',
       legenda: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-      tipo: 'Reels',
+      tipo: 'Post',
       tags: ['Promocional', 'Trend'],
+      categoria: 'Carrousel',
+      dia: 1,
     },
     {
       id: '3',
-      data: '02/04',
-      hora: '14h',
-      diaSemana: 'Ter',
+      data: '03/04',
+      hora: '10:00am',
+      diaSemana: 'Qua',
       redeSocial: 'instagram',
       status: 'aprovado',
       imagem: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=400',
       legenda: 'Conteúdo aprovado para publicação.',
-      tipo: 'Post',
+      tipo: 'Story',
       tags: ['Trend'],
       acaoData: '04/04/2024',
       acaoHora: '09:18',
+      categoria: 'Stories',
+      dia: 3,
     },
     {
       id: '4',
-      data: '03/04',
-      hora: '16h',
-      diaSemana: 'Qua',
+      data: '04/04',
+      hora: '10:00am',
+      diaSemana: 'Qui',
       redeSocial: 'facebook',
       status: 'reprovados',
       imagem: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400',
       legenda: 'Este conteúdo foi reprovado.',
-      tipo: 'Reels',
+      tipo: 'Post',
       tags: ['Promocional'],
       acaoData: '04/04/2024',
       acaoHora: '09:18',
+      categoria: 'Card',
+      dia: 4,
     },
     {
       id: '5',
       data: '04/04',
-      hora: '12h',
+      hora: '10:00am',
       diaSemana: 'Qui',
       redeSocial: 'instagram',
       status: 'em_ajuste',
@@ -127,6 +209,84 @@ const ClienteDashboard = () => {
       tags: ['Promocional', 'Trend'],
       acaoData: '04/04/2024',
       acaoHora: '09:18',
+      categoria: 'Reels',
+      dia: 4,
+    },
+    {
+      id: '6',
+      data: '05/04',
+      hora: '10:00am',
+      diaSemana: 'Sex',
+      redeSocial: 'facebook',
+      status: 'aprovado',
+      imagem: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=400',
+      legenda: 'Conteúdo aprovado.',
+      tipo: 'Post',
+      tags: ['Trend'],
+      acaoData: '04/04/2024',
+      acaoHora: '09:18',
+      categoria: 'Carrousel',
+      dia: 5,
+    },
+    {
+      id: '7',
+      data: '09/04',
+      hora: '10:00am',
+      diaSemana: 'Ter',
+      redeSocial: 'instagram',
+      status: 'em_aprovacao',
+      imagem: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400',
+      legenda: 'Novo conteúdo.',
+      tipo: 'Reels',
+      tags: ['Promocional'],
+      categoria: 'Reels',
+      dia: 9,
+    },
+    {
+      id: '8',
+      data: '11/04',
+      hora: '10:00am',
+      diaSemana: 'Qui',
+      redeSocial: 'facebook',
+      status: 'aprovado',
+      imagem: 'https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=400',
+      legenda: 'Post aprovado.',
+      tipo: 'Post',
+      tags: ['Trend'],
+      acaoData: '10/04/2024',
+      acaoHora: '14:30',
+      categoria: 'Carrousel',
+      dia: 11,
+    },
+    {
+      id: '9',
+      data: '12/04',
+      hora: '10:00am',
+      diaSemana: 'Sex',
+      redeSocial: 'instagram',
+      status: 'aprovado',
+      imagem: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=400',
+      legenda: 'Stories do dia.',
+      tipo: 'Story',
+      tags: ['Trend'],
+      acaoData: '11/04/2024',
+      acaoHora: '16:00',
+      categoria: 'Stories',
+      dia: 12,
+    },
+    {
+      id: '10',
+      data: '15/04',
+      hora: '10:00am',
+      diaSemana: 'Seg',
+      redeSocial: 'facebook',
+      status: 'em_aprovacao',
+      imagem: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400',
+      legenda: 'Foto especial.',
+      tipo: 'Post',
+      tags: ['Promocional'],
+      categoria: 'Foto',
+      dia: 15,
     },
   ];
 
@@ -853,8 +1013,87 @@ const ClienteDashboard = () => {
           )}
 
           {activeTab === 'calendario' && (
-            <div className="text-center py-12">
-              <p className="text-gray-500">Calendário em desenvolvimento...</p>
+            <div className="space-y-6">
+              {/* Categorias da publicação */}
+              <div className="flex items-center gap-2 mb-6">
+                <div className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fillRule="evenodd" clipRule="evenodd" d="M12.5751 3.50011C11.4036 3.41786 10.2476 3.85219 9.41071 4.68911L2.84535 11.2545C1.26201 12.8378 1.24479 15.3877 2.80688 16.9498L7.04952 21.1924C8.61162 22.7545 11.1615 22.7373 12.7448 21.154L19.3102 14.5886C20.1471 13.7517 20.5814 12.5958 20.4992 11.4242L20.2209 7.45987C20.0819 5.48041 18.5189 3.91741 16.5394 3.77844L12.5751 3.50011ZM13.4134 10.5859C14.1945 11.367 15.4608 11.367 16.2418 10.5859C17.0229 9.80485 17.0229 8.53852 16.2418 7.75748C15.4608 6.97643 14.1945 6.97643 13.4134 7.75748C12.6324 8.53852 12.6324 9.80485 13.4134 10.5859Z" fill="#5E5FF6"/>
+                  </svg>
+                </div>
+                <h2 className="text-lg font-bold text-gray-900">Categorias da publicação:</h2>
+              </div>
+
+              {/* Tags de Categorias */}
+              <div className="flex flex-wrap items-center gap-4 mb-8">
+                {Object.entries(categoriaConfig).map(([key, config]) => (
+                  <div key={key} className="flex items-center gap-2">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path fillRule="evenodd" clipRule="evenodd" d="M12.5751 3.50011C11.4036 3.41786 10.2476 3.85219 9.41071 4.68911L2.84535 11.2545C1.26201 12.8378 1.24479 15.3877 2.80688 16.9498L7.04952 21.1924C8.61162 22.7545 11.1615 22.7373 12.7448 21.154L19.3102 14.5886C20.1471 13.7517 20.5814 12.5958 20.4992 11.4242L20.2209 7.45987C20.0819 5.48041 18.5189 3.91741 16.5394 3.77844L12.5751 3.50011ZM13.4134 10.5859C14.1945 11.367 15.4608 11.367 16.2418 10.5859C17.0229 9.80485 17.0229 8.53852 16.2418 7.75748C15.4608 6.97643 14.1945 6.97643 13.4134 7.75748C12.6324 8.53852 12.6324 9.80485 13.4134 10.5859Z" fill={config.color}/>
+                    </svg>
+                    <span className="text-sm font-medium text-gray-700">{config.label}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Calendário */}
+              <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                {/* Header do Calendário */}
+                <div className="grid grid-cols-7 border-b border-gray-200">
+                  {['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'].map((dia) => (
+                    <div key={dia} className="p-4 text-center text-sm font-semibold text-gray-600 border-r border-gray-200 last:border-r-0">
+                      {dia}
+                    </div>
+                  ))}
+                </div>
+
+                {/* Grid de Dias */}
+                <div className="grid grid-cols-7">
+                  {calendarDays.map((dayInfo, index) => {
+                    const isLastRow = index >= 28;
+                    const isLastCol = (index + 1) % 7 === 0;
+                    
+                    return (
+                      <div 
+                        key={`day-${index}`} 
+                        className={`border-r p-2 min-h-[120px] ${!isLastRow ? 'border-b' : ''} ${isLastCol ? 'border-r-0' : ''} ${!dayInfo.isCurrentMonth ? 'bg-gray-50' : ''} border-gray-200`}
+                      >
+                        <div className={`text-sm font-semibold mb-2 ${!dayInfo.isCurrentMonth ? 'text-gray-400' : 'text-gray-900'}`}>
+                          {dayInfo.day}
+                        </div>
+                        {dayInfo.isCurrentMonth && (
+                          <div className="space-y-2">
+                            {posts.filter(p => p.dia === dayInfo.day).map((post) => (
+                              <div
+                                key={post.id}
+                                className="rounded-lg p-2 flex items-start gap-2 cursor-pointer hover:opacity-80 transition-opacity"
+                                style={{ backgroundColor: categoriaConfig[post.categoria].color + '33' }}
+                                onClick={() => handlePostDetailClick(posts.indexOf(post))}
+                              >
+                                <img 
+                                  src={post.imagem} 
+                                  alt="" 
+                                  className="w-10 h-10 rounded object-cover flex-shrink-0"
+                                />
+                                <div className="flex-1 min-w-0">
+                                  <div className="text-xs font-semibold text-gray-900">{post.hora}</div>
+                                  <div className="text-xs text-gray-700 truncate">{post.categoria}</div>
+                                </div>
+                                {post.redeSocial === 'instagram' && (
+                                  <Instagram className="w-4 h-4 text-pink-600 flex-shrink-0" />
+                                )}
+                                {post.redeSocial === 'facebook' && (
+                                  <Facebook className="w-4 h-4 text-blue-600 flex-shrink-0" />
+                                )}
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           )}
         </div>
