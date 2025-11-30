@@ -100,11 +100,11 @@ const ClienteDashboard = () => {
   return (
     <div className="min-h-screen bg-[#F7F8FB]">
       {/* Topbar */}
-      <header className="bg-white border-b border-gray-200 h-[68px] px-20 py-4 flex items-center justify-between gap-2">
+      <header className="bg-white border-b border-gray-200 h-[68px] px-4 sm:px-8 lg:px-20 py-4 flex items-center justify-between gap-2">
         {/* Voltar */}
-        <button className="flex items-center gap-2 text-indigo-600 hover:text-indigo-700 font-medium">
+        <button className="flex items-center gap-1 sm:gap-2 text-indigo-600 hover:text-indigo-700 font-medium text-sm sm:text-base">
           <ArrowLeft className="w-4 h-4" />
-          Voltar
+          <span className="hidden sm:inline">Voltar</span>
         </button>
 
         {/* Actions */}
@@ -143,36 +143,36 @@ const ClienteDashboard = () => {
         </div>
 
         {/* Client Info */}
-        <div className="px-20 pt-6 pb-6 -mt-16 relative z-10">
-          <div className="flex items-start justify-between">
+        <div className="px-4 sm:px-8 lg:px-20 pt-6 pb-6 -mt-16 relative z-10">
+          <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
             {/* Left: Photo, Name, Social */}
-            <div className="flex items-start gap-4">
+            <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 w-full sm:w-auto">
               {/* Client Photo - 150px com margem negativa */}
               {cliente.foto ? (
                 <img 
                   src={cliente.foto} 
                   alt={cliente.nome} 
-                  className="w-[150px] h-[150px] rounded-full border-4 border-white shadow-lg relative z-20" 
+                  className="w-24 h-24 sm:w-32 sm:h-32 lg:w-[150px] lg:h-[150px] rounded-full border-4 border-white shadow-lg relative z-20 object-cover flex-shrink-0" 
                 />
               ) : (
-                <div className="w-[150px] h-[150px] bg-indigo-500 rounded-full border-4 border-white shadow-lg flex items-center justify-center text-white text-5xl font-bold relative z-20">
+                <div className="w-24 h-24 sm:w-32 sm:h-32 lg:w-[150px] lg:h-[150px] bg-indigo-500 rounded-full border-4 border-white shadow-lg flex items-center justify-center text-white text-3xl sm:text-4xl lg:text-5xl font-bold relative z-20 flex-shrink-0">
                   {getInitials(cliente.nome)}
                 </div>
               )}
 
               {/* Name and Social */}
-              <div className="pt-16">
-                <div className="flex items-center gap-4">
-                  <h1 className="text-2xl font-bold text-gray-900">{cliente.nome}</h1>
-                  <div className="flex items-center gap-3">
+              <div className="pt-0 sm:pt-12 lg:pt-16 text-center sm:text-left">
+                <div className="flex flex-col sm:flex-row items-center sm:items-center gap-2 sm:gap-4">
+                  <h1 className="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900">{cliente.nome}</h1>
+                  <div className="flex items-center gap-2 sm:gap-3">
                     <a href={cliente.redes.facebook} className="text-gray-400 hover:text-indigo-600 transition-colors">
-                      <Facebook className="w-5 h-5" />
+                      <Facebook className="w-4 h-4 sm:w-5 sm:h-5" />
                     </a>
                     <a href={cliente.redes.instagram} className="text-gray-400 hover:text-indigo-600 transition-colors">
-                      <Instagram className="w-5 h-5" />
+                      <Instagram className="w-4 h-4 sm:w-5 sm:h-5" />
                     </a>
                     <a href={cliente.redes.youtube} className="text-gray-400 hover:text-indigo-600 transition-colors">
-                      <Youtube className="w-5 h-5" />
+                      <Youtube className="w-4 h-4 sm:w-5 sm:h-5" />
                     </a>
                   </div>
                 </div>
@@ -180,20 +180,20 @@ const ClienteDashboard = () => {
             </div>
 
             {/* Right: Cycle Selector */}
-            <div className="relative pt-16">
-              <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
-                <span className="text-sm text-gray-700">{selectedCycle}</span>
-                <ChevronDown className="w-4 h-4 text-gray-500" />
+            <div className="relative pt-0 sm:pt-12 lg:pt-16 w-full sm:w-auto">
+              <button className="flex items-center justify-center gap-2 px-3 sm:px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors w-full sm:w-auto">
+                <span className="text-xs sm:text-sm text-gray-700">{selectedCycle}</span>
+                <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-500" />
               </button>
             </div>
           </div>
         </div>
 
         {/* Tabs Navigation */}
-        <div className="px-20 border-b-2 border-[#E7E9F0]">
-          <div className="flex items-center justify-between">
+        <div className="px-4 sm:px-8 lg:px-20 border-b-2 border-[#E7E9F0]">
+          <div className="flex items-center justify-between gap-4">
             {/* Tabs */}
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1 overflow-x-auto scrollbar-hide">
               {tabs.map((tab) => {
                 const Icon = tab.icon;
                 const isActive = activeTab === tab.id;
@@ -203,17 +203,17 @@ const ClienteDashboard = () => {
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
                     className={`
-                      flex items-center gap-2 px-4 py-4 border-b-2 -mb-[2px] transition-colors relative
+                      flex items-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-3 sm:py-4 border-b-2 -mb-[2px] transition-colors relative whitespace-nowrap flex-shrink-0
                       ${isActive 
                         ? 'border-indigo-600 text-indigo-600' 
                         : 'border-transparent text-gray-500 hover:text-gray-700'
                       }
                     `}
                   >
-                    <Icon className="w-4 h-4" />
-                    <span className="text-sm font-medium">{tab.label}</span>
+                    <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    <span className="text-xs sm:text-sm font-medium">{tab.label}</span>
                     {tab.badge && (
-                      <span className="ml-1 px-2 py-0.5 bg-[#FF6A55] text-white text-xs font-semibold rounded-full">
+                      <span className="ml-0.5 sm:ml-1 px-1.5 sm:px-2 py-0.5 bg-[#FF6A55] text-white text-[10px] sm:text-xs font-semibold rounded-full">
                         {tab.badge}
                       </span>
                     )}
@@ -223,7 +223,7 @@ const ClienteDashboard = () => {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex items-center gap-3 py-2 flex-shrink-0">
+            <div className="hidden lg:flex items-center gap-3 py-2 flex-shrink-0">
               <button className="flex items-center gap-3 px-3 py-1.5 h-9 border-2 border-gray-200 rounded-xl hover:border-indigo-600 hover:bg-indigo-50 transition-colors">
                 <LinkIcon className="w-6 h-6 flex-shrink-0" />
                 <span className="text-indigo-600 font-semibold text-[15px] tracking-[-0.01em] whitespace-nowrap">
@@ -241,7 +241,7 @@ const ClienteDashboard = () => {
         </div>
 
         {/* Tab Content */}
-        <div className="px-20 py-8">
+        <div className="px-4 sm:px-8 lg:px-20 py-6 sm:py-8">
           {activeTab === 'inicio' && (
             <div className="space-y-8">
               {/* Sobre o cliente & Entregas */}
@@ -347,9 +347,9 @@ const ClienteDashboard = () => {
           )}
 
           {activeTab === 'conteudo' && (
-            <div className="flex flex-col lg:flex-row gap-8 justify-between">
+            <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 max-w-full overflow-hidden lg:justify-between">
               {/* Coluna Esquerda - Status da Publicação */}
-              <div className="flex-1 max-w-3xl">
+              <div className="flex-1 lg:max-w-3xl w-full min-w-0">
                 <div className="flex items-center gap-2 mb-6">
                   <div className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center">
                     <div className="w-4 h-4 bg-indigo-600 rounded-full"></div>
@@ -416,27 +416,27 @@ const ClienteDashboard = () => {
                   {posts.filter(p => activeStatus === 'todos' || p.status === activeStatus).map((post) => (
                     <div 
                       key={post.id}
-                      className="bg-[#A5A1B20D] border-2 border-[#D5D9E780] rounded-xl p-5"
+                      className="bg-[#A5A1B20D] border-2 border-[#D5D9E780] rounded-xl p-4 md:p-5"
                     >
                       {/* Header */}
-                      <div className="flex items-center justify-between mb-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
                         <div className="flex items-center gap-2">
-                          <span className="text-sm text-gray-700 font-medium">
+                          <span className="text-xs sm:text-sm text-gray-700 font-medium whitespace-nowrap">
                             {post.data} • {post.diaSemana} - {post.hora}
                           </span>
-                          {post.redeSocial === 'facebook' && <Facebook className="w-5 h-5 text-blue-600" />}
-                          {post.redeSocial === 'instagram' && <Instagram className="w-5 h-5 text-pink-600" />}
+                          {post.redeSocial === 'facebook' && <Facebook className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600 flex-shrink-0" />}
+                          {post.redeSocial === 'instagram' && <Instagram className="w-4 h-4 sm:w-5 sm:h-5 text-pink-600 flex-shrink-0" />}
                         </div>
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-2 sm:gap-3">
                           <span 
-                            className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold text-white"
+                            className="inline-flex items-center px-2 sm:px-3 py-1 rounded-full text-xs font-semibold text-white whitespace-nowrap"
                             style={{ 
                               backgroundColor: statusConfig[post.status].color
                             }}
                           >
                             {statusConfig[post.status].label}
                           </span>
-                          <button className="flex items-center gap-1 text-indigo-600 text-sm font-medium">
+                          <button className="flex items-center gap-1 text-indigo-600 text-xs sm:text-sm font-medium whitespace-nowrap">
                             Ver detalhes →
                           </button>
                         </div>
@@ -473,14 +473,17 @@ const ClienteDashboard = () => {
                           </div>
 
                           <div className="flex flex-wrap items-center gap-2 mt-auto">
-                            <button className="flex items-center gap-2 px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg text-sm font-medium whitespace-nowrap">
-                              <X className="w-4 h-4" /> Reprovar
+                            <button className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 text-red-600 hover:bg-red-50 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap">
+                              <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                              <span>Reprovar</span>
                             </button>
-                            <button className="flex items-center gap-2 px-3 py-2 text-yellow-600 hover:bg-yellow-50 rounded-lg text-sm font-medium whitespace-nowrap">
-                              <AlertCircle className="w-4 h-4" /> Solicitar ajustes
+                            <button className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 text-yellow-600 hover:bg-yellow-50 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap">
+                              <AlertCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                              <span>Solicitar ajustes</span>
                             </button>
-                            <button className="flex items-center gap-2 px-3 py-2 bg-green-600 text-white hover:bg-green-700 rounded-lg text-sm font-medium whitespace-nowrap ml-auto">
-                              <Check className="w-4 h-4" /> Aprovar
+                            <button className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-green-600 text-white hover:bg-green-700 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap sm:ml-auto">
+                              <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                              <span>Aprovar</span>
                             </button>
                           </div>
                         </div>
@@ -491,15 +494,15 @@ const ClienteDashboard = () => {
               </div>
 
               {/* Coluna Direita - Feed do Instagram */}
-              <div className="lg:sticky lg:top-8 lg:self-start flex-shrink-0 w-full lg:w-[390px]">
-                <div className="flex items-center gap-2 mb-6">
-                  <div className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center">
-                    <Instagram className="w-4 h-4 text-indigo-600" />
+              <div className="lg:sticky lg:top-8 lg:self-start flex-shrink-0 w-full lg:w-[390px] max-w-[390px] mx-auto lg:mx-0">
+                <div className="flex items-center gap-2 mb-4 sm:mb-6">
+                  <div className="w-6 h-6 sm:w-8 sm:h-8 bg-indigo-100 rounded-lg flex items-center justify-center">
+                    <Instagram className="w-3 h-3 sm:w-4 sm:h-4 text-indigo-600" />
                   </div>
-                  <h2 className="text-lg font-bold text-gray-900">Visualização do Feed</h2>
+                  <h2 className="text-base sm:text-lg font-bold text-gray-900">Visualização do Feed</h2>
                 </div>
 
-                <div className="bg-white rounded-2xl shadow-lg overflow-hidden w-full">
+                <div className="bg-white rounded-xl sm:rounded-2xl shadow-lg overflow-hidden w-full">
                   <div className="bg-white border-b px-4 py-6 flex items-center justify-between">
                     <span 
                       style={{
