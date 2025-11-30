@@ -671,11 +671,7 @@ const ClienteDashboard = () => {
                   className="rounded-xl p-6"
                   style={{ 
                     backgroundColor: '#A5A1B20D',
-                    minWidth: '636px',
-                    height: '368px',
-                    gap: '40px',
-                    borderRadius: '12px',
-                    padding: '24px'
+                    borderRadius: '12px'
                   }}
                 >
                   <div className="flex items-center gap-2 mb-6">
@@ -770,11 +766,7 @@ const ClienteDashboard = () => {
                   className="rounded-xl p-6"
                   style={{ 
                     backgroundColor: '#A5A1B20D',
-                    minWidth: '636px',
-                    height: '368px',
-                    gap: '40px',
-                    borderRadius: '12px',
-                    padding: '24px'
+                    borderRadius: '12px'
                   }}
                 >
                   <div className="flex items-center gap-2 mb-6">
