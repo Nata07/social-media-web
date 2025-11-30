@@ -16,6 +16,8 @@ interface Post {
   legenda: string;
   tipo: 'Reels' | 'Post' | 'Story';
   tags: string[];
+  acaoData?: string; // Data da ação (reprovação, ajuste, aprovação)
+  acaoHora?: string; // Hora da ação
 }
 
 const ClienteDashboard = () => {
@@ -95,6 +97,36 @@ const ClienteDashboard = () => {
       legenda: 'Conteúdo aprovado para publicação.',
       tipo: 'Post',
       tags: ['Trend'],
+      acaoData: '04/04/2024',
+      acaoHora: '09:18',
+    },
+    {
+      id: '4',
+      data: '03/04',
+      hora: '16h',
+      diaSemana: 'Qua',
+      redeSocial: 'facebook',
+      status: 'reprovados',
+      imagem: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400',
+      legenda: 'Este conteúdo foi reprovado.',
+      tipo: 'Reels',
+      tags: ['Promocional'],
+      acaoData: '04/04/2024',
+      acaoHora: '09:18',
+    },
+    {
+      id: '5',
+      data: '04/04',
+      hora: '12h',
+      diaSemana: 'Qui',
+      redeSocial: 'instagram',
+      status: 'em_ajuste',
+      imagem: 'https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=400',
+      legenda: 'Conteúdo em processo de ajuste.',
+      tipo: 'Reels',
+      tags: ['Promocional', 'Trend'],
+      acaoData: '04/04/2024',
+      acaoHora: '09:18',
     },
   ];
 
@@ -496,20 +528,60 @@ const ClienteDashboard = () => {
                             ))}
                           </div>
 
-                          <div className="flex flex-wrap items-center gap-2 mt-auto">
-                            <button className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 text-red-600 hover:bg-red-50 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap">
-                              <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                              <span>Reprovar</span>
-                            </button>
-                            <button className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 text-yellow-600 hover:bg-yellow-50 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap">
-                              <AlertCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                              <span>Solicitar ajustes</span>
-                            </button>
-                            <button className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-green-600 text-white hover:bg-green-700 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap sm:ml-auto">
-                              <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                              <span>Aprovar</span>
-                            </button>
-                          </div>
+                          {/* Botões de ação - apenas para posts em aprovação */}
+                          {post.status === 'em_aprovacao' && (
+                            <div className="flex flex-wrap items-center gap-2 mt-auto">
+                              <button className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 text-red-600 hover:bg-red-50 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap">
+                                <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                                <span>Reprovar</span>
+                              </button>
+                              <button className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 text-yellow-600 hover:bg-yellow-50 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap">
+                                <AlertCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                                <span>Solicitar ajustes</span>
+                              </button>
+                              <button className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-green-600 text-white hover:bg-green-700 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap sm:ml-auto">
+                                <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                                <span>Aprovar</span>
+                              </button>
+                            </div>
+                          )}
+
+                          {/* Footer com informações de status */}
+                          {post.status === 'reprovados' && post.acaoData && (
+                            <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-200">
+                              <span className="text-sm text-gray-600">
+                                Reprovação realizada em {post.acaoData} às {post.acaoHora}
+                              </span>
+                              <button className="flex items-center gap-1.5 text-red-600 hover:text-red-700 text-sm font-medium whitespace-nowrap">
+                                <X className="w-4 h-4" />
+                                Cancelar reprovação
+                              </button>
+                            </div>
+                          )}
+
+                          {post.status === 'em_ajuste' && post.acaoData && (
+                            <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-200">
+                              <span className="text-sm text-gray-600">
+                                Ajuste solicitado em {post.acaoData} às {post.acaoHora}
+                              </span>
+                              <button className="flex items-center gap-1.5 text-yellow-600 hover:text-yellow-700 text-sm font-medium whitespace-nowrap">
+                                <X className="w-4 h-4" />
+                                Cancelar solicitação
+                              </button>
+                            </div>
+                          )}
+
+                          {post.status === 'aprovado' && post.acaoData && (
+                            <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-200">
+                              <span className="text-sm text-gray-600">
+                                Aprovação realizada em {post.acaoData} às {post.acaoHora}
+                              </span>
+                              <button className="flex items-center gap-1.5 text-green-600 hover:text-green-700 text-sm font-medium whitespace-nowrap">
+                                <X className="w-4 h-4" />
+                                Cancelar aprovação
+                              </button>
+                            </div>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -573,8 +645,210 @@ const ClienteDashboard = () => {
           )}
 
           {activeTab === 'demandas' && (
-            <div className="text-center py-12">
-              <p className="text-gray-500">Demandas extras em desenvolvimento...</p>
+            <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 max-w-full overflow-hidden lg:justify-between">
+              {/* Coluna Esquerda - Status da Publicação */}
+              <div className="flex-1 lg:max-w-3xl w-full min-w-0">
+                <div className="flex items-center gap-2 mb-6">
+                  <div className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center">
+                    <div className="w-4 h-4 bg-indigo-600 rounded-full"></div>
+                  </div>
+                  <h2 className="text-lg font-bold text-gray-900">Status da publicação:</h2>
+                </div>
+
+                {/* Tabs de Status */}
+                <div className="flex items-center gap-1 mb-6 overflow-x-auto scrollbar-hide">
+                  {Object.entries(statusConfig).map(([key, config], index) => (
+                    <>
+                      <button
+                        key={key}
+                        onClick={() => setActiveStatus(key as PostStatus)}
+                        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap flex-shrink-0"
+                        style={{
+                          color: config.color,
+                          backgroundColor: activeStatus === key ? config.bgSelected : 'transparent',
+                          fontFamily: 'Inter',
+                          fontWeight: 600,
+                          fontSize: '14px',
+                          lineHeight: '24px',
+                          letterSpacing: '-0.01em',
+                          verticalAlign: 'middle'
+                        }}
+                      >
+                        <span>{config.label}</span>
+                        <span 
+                          className="bg-[#FF6A55] text-white rounded-full flex items-center justify-center flex-shrink-0"
+                          style={{
+                            width: '24px',
+                            height: '24px',
+                            fontFamily: 'Inter',
+                            fontWeight: 700,
+                            fontSize: '12px',
+                            lineHeight: '16px',
+                            letterSpacing: '-0.01em'
+                          }}
+                        >
+                          {config.count}
+                        </span>
+                      </button>
+                      {index < Object.entries(statusConfig).length - 1 && (
+                        <div className="h-6 w-[2px] bg-[#E7E9F0] flex-shrink-0"></div>
+                      )}
+                    </>
+                  ))}
+                </div>
+
+                {/* Lista de Posts - Demandas Extras */}
+                <div className="space-y-6">
+                  {posts.filter(p => activeStatus === 'todos' || p.status === activeStatus).map((post, index) => (
+                    <div 
+                      key={post.id}
+                      className="bg-[#A5A1B20D] border-2 border-[#D5D9E780] rounded-xl p-4 md:p-5"
+                    >
+                      {/* Header */}
+                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs sm:text-sm text-gray-700 font-medium whitespace-nowrap">
+                            {post.data} • {post.diaSemana} - {post.hora}
+                          </span>
+                          {post.redeSocial === 'facebook' && <Facebook className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600 flex-shrink-0" />}
+                          {post.redeSocial === 'instagram' && <Instagram className="w-4 h-4 sm:w-5 sm:h-5 text-pink-600 flex-shrink-0" />}
+                        </div>
+                        <div className="flex items-center gap-2 sm:gap-3">
+                          <span 
+                            className="inline-flex items-center px-2 sm:px-3 py-1 rounded-full text-xs font-semibold text-white whitespace-nowrap"
+                            style={{ 
+                              backgroundColor: statusConfig[post.status].color
+                            }}
+                          >
+                            {statusConfig[post.status].label}
+                          </span>
+                          <button 
+                            onClick={() => handlePostDetailClick(index)}
+                            className="flex items-center gap-1 text-indigo-600 text-xs sm:text-sm font-medium whitespace-nowrap hover:text-indigo-700 transition-colors"
+                          >
+                            Ver detalhes →
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="border-t-2 border-[#D5D9E780] my-4"></div>
+
+                      {/* Conteúdo */}
+                      <div className="flex flex-col md:flex-row gap-5">
+                        <div 
+                          className="relative flex-shrink-0 cursor-pointer group"
+                          onClick={() => handleImageClick([post.imagem])}
+                        >
+                          <img 
+                            src={post.imagem} 
+                            alt="Post" 
+                            className="w-full md:w-[238px] h-[238px] object-cover rounded-lg transition-transform group-hover:scale-105"
+                          />
+                          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors rounded-lg" />
+                          <div className="absolute bottom-3 right-3 bg-black/70 text-white px-2 py-1 rounded text-xs">
+                            {post.tipo}
+                          </div>
+                        </div>
+
+                        <div className="flex-1 flex flex-col min-w-0">
+                          <div className="mb-4">
+                            <h3 className="font-bold text-gray-900 mb-2">📄 Legenda da publicação:</h3>
+                            <p className="text-sm text-gray-600 line-clamp-4">{post.legenda}</p>
+                            <button className="text-indigo-600 text-sm font-medium mt-1">Ver mais</button>
+                          </div>
+
+                          <div className="flex flex-wrap gap-2 mb-4">
+                            {post.tags.map((tag, i) => (
+                              <span key={i} className="px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-xs whitespace-nowrap">
+                                🏷️ {tag}
+                              </span>
+                            ))}
+                          </div>
+
+                          {/* Botões de ação - apenas para posts em aprovação */}
+                          {post.status === 'em_aprovacao' && (
+                            <div className="flex flex-wrap items-center gap-2 mt-auto">
+                              <button className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 text-red-600 hover:bg-red-50 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap">
+                                <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                                <span>Reprovar</span>
+                              </button>
+                              <button className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 text-yellow-600 hover:bg-yellow-50 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap">
+                                <AlertCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                                <span>Solicitar ajustes</span>
+                              </button>
+                              <button className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-green-600 text-white hover:bg-green-700 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap sm:ml-auto">
+                                <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                                <span>Aprovar</span>
+                              </button>
+                            </div>
+                          )}
+
+                          {/* Footer com informações de status */}
+                          {post.status === 'reprovados' && post.acaoData && (
+                            <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-200">
+                              <span className="text-sm text-gray-600">
+                                Reprovação realizada em {post.acaoData} às {post.acaoHora}
+                              </span>
+                              <button className="flex items-center gap-1.5 text-red-600 hover:text-red-700 text-sm font-medium whitespace-nowrap">
+                                <X className="w-4 h-4" />
+                                Cancelar reprovação
+                              </button>
+                            </div>
+                          )}
+
+                          {post.status === 'em_ajuste' && post.acaoData && (
+                            <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-200">
+                              <span className="text-sm text-gray-600">
+                                Ajuste solicitado em {post.acaoData} às {post.acaoHora}
+                              </span>
+                              <button className="flex items-center gap-1.5 text-yellow-600 hover:text-yellow-700 text-sm font-medium whitespace-nowrap">
+                                <X className="w-4 h-4" />
+                                Cancelar solicitação
+                              </button>
+                            </div>
+                          )}
+
+                          {post.status === 'aprovado' && post.acaoData && (
+                            <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-200">
+                              <span className="text-sm text-gray-600">
+                                Aprovação realizada em {post.acaoData} às {post.acaoHora}
+                              </span>
+                              <button className="flex items-center gap-1.5 text-green-600 hover:text-green-700 text-sm font-medium whitespace-nowrap">
+                                <X className="w-4 h-4" />
+                                Cancelar aprovação
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Coluna Direita - Botão Solicitar Demanda Extra */}
+              <div className="lg:sticky lg:top-8 lg:self-start flex-shrink-0 w-full lg:w-[390px] max-w-[390px] mx-auto lg:mx-0 flex items-start justify-center">
+                <button 
+                  className="flex items-center justify-center gap-2 border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-50 transition-colors rounded-xl"
+                  style={{
+                    height: '76px',
+                    paddingTop: '24px',
+                    paddingRight: '48px',
+                    paddingBottom: '24px',
+                    paddingLeft: '48px',
+                    fontFamily: 'Inter',
+                    fontWeight: 600,
+                    fontSize: '15px',
+                    lineHeight: '24px',
+                    letterSpacing: '-0.01em'
+                  }}
+                >
+                  <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fillRule="evenodd" clipRule="evenodd" d="M7.00065 2.33301H21.0007C23.578 2.33301 25.6673 4.42235 25.6673 6.99967V20.9997C25.6673 23.577 23.578 25.6663 21.0007 25.6663H7.00065C4.42332 25.6663 2.33398 23.577 2.33398 20.9997V6.99967C2.33398 4.42235 4.42332 2.33301 7.00065 2.33301ZM14.0007 8.45801C14.4839 8.45801 14.8757 8.84976 14.8757 9.33301V13.1247H18.6673C19.1506 13.1247 19.5423 13.5164 19.5423 13.9997C19.5423 14.4829 19.1506 14.8747 18.6673 14.8747H14.8757V18.6663C14.8757 19.1496 14.4839 19.5413 14.0007 19.5413C13.5174 19.5413 13.1257 19.1496 13.1257 18.6663V14.8747H9.33398C8.85073 14.8747 8.45898 14.4829 8.45898 13.9997C8.45898 13.5164 8.85073 13.1247 9.33398 13.1247H13.1257V9.33301C13.1257 8.84976 13.5174 8.45801 14.0007 8.45801Z" fill="#5E5FF6"/>
+                  </svg>
+                  Solicitar demanda extra
+                </button>
+              </div>
             </div>
           )}
 

@@ -12,6 +12,8 @@ interface Post {
   legenda: string;
   tipo: 'Reels' | 'Post' | 'Story';
   tags: string[];
+  acaoData?: string;
+  acaoHora?: string;
 }
 
 interface PostDetailModalProps {
