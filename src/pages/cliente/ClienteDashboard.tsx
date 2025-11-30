@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Bell, ChevronDown, ArrowLeft, FileText, Calendar, PlusCircle, Facebook, Instagram, Youtube, Check, X, AlertCircle } from 'lucide-react';
-import LinkIcon from '../../components/icons/LinkIcon';
+import { ArrowLeft, Bell, PlusCircle, FileText, Calendar, ChevronDown, Facebook, Instagram, Youtube, X, Check, AlertCircle, Link as LinkIcon } from 'lucide-react';
+import { ImageModal } from '../../components/ImageModal';
+import { PostDetailModal } from '../../components/PostDetailModal';
 
 type PostStatus = 'em_aprovacao' | 'reprovados' | 'em_ajuste' | 'aprovado' | 'todos';
 
@@ -18,9 +19,25 @@ interface Post {
 }
 
 const ClienteDashboard = () => {
-  const [activeTab, setActiveTab] = useState('inicio');
+  const [activeTab, setActiveTab] = useState<'inicio' | 'conteudo' | 'demandas' | 'calendario'>('conteudo');
   const [selectedCycle, setSelectedCycle] = useState('Ciclo 1 - 04 Abril a 05 de Maio 2024');
   const [activeStatus, setActiveStatus] = useState<PostStatus>('todos');
+  const [imageModalOpen, setImageModalOpen] = useState(false);
+  const [selectedImages, setSelectedImages] = useState<string[]>([]);
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [postDetailModalOpen, setPostDetailModalOpen] = useState(false);
+  const [selectedPostIndex, setSelectedPostIndex] = useState(0);
+
+  const handleImageClick = (images: string[], index: number = 0) => {
+    setSelectedImages(images);
+    setSelectedImageIndex(index);
+    setImageModalOpen(true);
+  };
+
+  const handlePostDetailClick = (index: number) => {
+    setSelectedPostIndex(index);
+    setPostDetailModalOpen(true);
+  };
 
   // Dados mockados do cliente
   const cliente = {
@@ -413,7 +430,7 @@ const ClienteDashboard = () => {
 
                 {/* Lista de Posts */}
                 <div className="space-y-6">
-                  {posts.filter(p => activeStatus === 'todos' || p.status === activeStatus).map((post) => (
+                  {posts.filter(p => activeStatus === 'todos' || p.status === activeStatus).map((post, index) => (
                     <div 
                       key={post.id}
                       className="bg-[#A5A1B20D] border-2 border-[#D5D9E780] rounded-xl p-4 md:p-5"
@@ -436,7 +453,10 @@ const ClienteDashboard = () => {
                           >
                             {statusConfig[post.status].label}
                           </span>
-                          <button className="flex items-center gap-1 text-indigo-600 text-xs sm:text-sm font-medium whitespace-nowrap">
+                          <button 
+                            onClick={() => handlePostDetailClick(index)}
+                            className="flex items-center gap-1 text-indigo-600 text-xs sm:text-sm font-medium whitespace-nowrap hover:text-indigo-700 transition-colors"
+                          >
                             Ver detalhes →
                           </button>
                         </div>
@@ -446,12 +466,16 @@ const ClienteDashboard = () => {
 
                       {/* Conteúdo */}
                       <div className="flex flex-col md:flex-row gap-5">
-                        <div className="relative flex-shrink-0">
+                        <div 
+                          className="relative flex-shrink-0 cursor-pointer group"
+                          onClick={() => handleImageClick([post.imagem])}
+                        >
                           <img 
                             src={post.imagem} 
                             alt="Post" 
-                            className="w-full md:w-[238px] h-[238px] object-cover rounded-lg"
+                            className="w-full md:w-[238px] h-[238px] object-cover rounded-lg transition-transform group-hover:scale-105"
                           />
+                          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors rounded-lg" />
                           <div className="absolute bottom-3 right-3 bg-black/70 text-white px-2 py-1 rounded text-xs">
                             {post.tipo}
                           </div>
@@ -561,6 +585,22 @@ const ClienteDashboard = () => {
           )}
         </div>
       </div>
+
+      {/* Image Modal */}
+      <ImageModal
+        images={selectedImages}
+        initialIndex={selectedImageIndex}
+        isOpen={imageModalOpen}
+        onClose={() => setImageModalOpen(false)}
+      />
+
+      {/* Post Detail Modal */}
+      <PostDetailModal
+        posts={posts.filter(p => activeStatus === 'todos' || p.status === activeStatus)}
+        initialIndex={selectedPostIndex}
+        isOpen={postDetailModalOpen}
+        onClose={() => setPostDetailModalOpen(false)}
+      />
     </div>
   );
 };
