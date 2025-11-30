@@ -545,10 +545,214 @@ const ClienteDashboard = () => {
                 </div>
               </div>
 
+              {/* Ciclos entregues e Objetivos do cliente */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Ciclos entregues */}
+                <div 
+                  className="rounded-xl p-6"
+                  style={{ 
+                    backgroundColor: '#A5A1B20D',
+                    minWidth: '636px',
+                    height: '368px',
+                    gap: '40px',
+                    borderRadius: '12px',
+                    padding: '24px'
+                  }}
+                >
+                  <div className="flex items-center gap-2 mb-6">
+                    <div className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 8C14 11.3137 11.3137 14 8 14C4.68629 14 2 11.3137 2 8C2 4.68629 4.68629 2 8 2C11.3137 2 14 4.68629 14 8Z" stroke="#5E5FF6" strokeWidth="1.5"/>
+                        <path d="M8 5V8L10 10" stroke="#5E5FF6" strokeWidth="1.5" strokeLinecap="round"/>
+                      </svg>
+                    </div>
+                    <h2 className="text-lg font-bold text-gray-900">Ciclos entregues</h2>
+                  </div>
+
+                  <div className="space-y-4">
+                    {/* Ciclo 3 */}
+                    <div className="flex items-center justify-between pb-4 border-b border-gray-200">
+                      <div>
+                        <div className="text-sm font-semibold text-gray-900">Ciclo 3</div>
+                        <div className="text-xs text-gray-500">04 de Abril a 05 de Maio 2024</div>
+                      </div>
+                      <div className="flex items-center gap-6 text-sm">
+                        <div className="text-center">
+                          <div className="text-indigo-600 font-bold">30</div>
+                          <div className="text-gray-500 text-xs">conteúdos</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-indigo-600 font-bold">2</div>
+                          <div className="text-gray-500 text-xs">extras</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-green-600 font-bold">99,8%</div>
+                          <div className="text-gray-500 text-xs">aprovação geral</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Ciclo 2 */}
+                    <div className="flex items-center justify-between pb-4 border-b border-gray-200">
+                      <div>
+                        <div className="text-sm font-semibold text-gray-900">Ciclo 2</div>
+                        <div className="text-xs text-gray-500">04 de Abril a 05 de Maio 2024</div>
+                      </div>
+                      <div className="flex items-center gap-6 text-sm">
+                        <div className="text-center">
+                          <div className="text-indigo-600 font-bold">30</div>
+                          <div className="text-gray-500 text-xs">conteúdos</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-indigo-600 font-bold">7</div>
+                          <div className="text-gray-500 text-xs">extras</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-green-600 font-bold">100%</div>
+                          <div className="text-gray-500 text-xs">aprovação geral</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Ciclo 1 */}
+                    <div className="flex items-center justify-between pb-4">
+                      <div>
+                        <div className="text-sm font-semibold text-gray-900">Ciclo 1</div>
+                        <div className="text-xs text-gray-500">04 de Abril a 05 de Maio 2024</div>
+                      </div>
+                      <div className="flex items-center gap-6 text-sm">
+                        <div className="text-center">
+                          <div className="text-indigo-600 font-bold">30</div>
+                          <div className="text-gray-500 text-xs">conteúdos</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-indigo-600 font-bold">1</div>
+                          <div className="text-gray-500 text-xs">extras</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-green-600 font-bold">100%</div>
+                          <div className="text-gray-500 text-xs">aprovação geral</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Carregar mais */}
+                    <button className="flex items-center gap-2 text-indigo-600 text-sm font-medium hover:text-indigo-700 transition-colors mt-4">
+                      Carregar mais
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 4V12M4 8H12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Objetivos do cliente */}
+                <div 
+                  className="rounded-xl p-6"
+                  style={{ 
+                    backgroundColor: '#A5A1B20D',
+                    minWidth: '636px',
+                    height: '368px',
+                    gap: '40px',
+                    borderRadius: '12px',
+                    padding: '24px'
+                  }}
+                >
+                  <div className="flex items-center gap-2 mb-6">
+                    <div className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 2L9.5 6H13.5L10.5 8.5L11.5 12.5L8 10L4.5 12.5L5.5 8.5L2.5 6H6.5L8 2Z" stroke="#5E5FF6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    </div>
+                    <h2 className="text-lg font-bold text-gray-900">Objetivos do cliente:</h2>
+                  </div>
+
+                  <div className="space-y-6">
+                    {/* Objetivo 1 */}
+                    <div>
+                      <div className="flex items-center gap-2 mb-3">
+                        <div className="w-6 h-6 bg-indigo-100 rounded-full flex items-center justify-center">
+                          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 2L7 5H10L7.5 7L8.5 10L6 8L3.5 10L4.5 7L2 5H5L6 2Z" fill="#5E5FF6"/>
+                          </svg>
+                        </div>
+                        <span className="text-sm font-semibold text-gray-900">Aumentar 1.000 seguidores</span>
+                      </div>
+                      <div className="relative">
+                        <div className="flex items-center justify-between mb-1">
+                          <span className="text-xs text-gray-500">44%</span>
+                          <span className="text-xs text-gray-900 font-medium">1.000</span>
+                        </div>
+                        <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                          <div className="h-full bg-indigo-600 rounded-full" style={{ width: '44%' }}></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Objetivo 2 */}
+                    <div>
+                      <div className="flex items-center gap-2 mb-3">
+                        <div className="w-6 h-6 bg-indigo-100 rounded-full flex items-center justify-center">
+                          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 2L7 5H10L7.5 7L8.5 10L6 8L3.5 10L4.5 7L2 5H5L6 2Z" fill="#5E5FF6"/>
+                          </svg>
+                        </div>
+                        <span className="text-sm font-semibold text-gray-900">Aumentar + 5.000 alcance mensal</span>
+                      </div>
+                      <div className="relative">
+                        <div className="flex items-center justify-between mb-1">
+                          <span className="text-xs text-gray-500">10%</span>
+                          <span className="text-xs text-gray-900 font-medium">5.000</span>
+                        </div>
+                        <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                          <div className="h-full bg-indigo-600 rounded-full" style={{ width: '10%' }}></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Objetivo 3 */}
+                    <div>
+                      <div className="flex items-center gap-2 mb-3">
+                        <div className="w-6 h-6 bg-indigo-100 rounded-full flex items-center justify-center">
+                          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 2L7 5H10L7.5 7L8.5 10L6 8L3.5 10L4.5 7L2 5H5L6 2Z" fill="#5E5FF6"/>
+                          </svg>
+                        </div>
+                        <span className="text-sm font-semibold text-gray-900">Aumentar 300 likes no mês</span>
+                      </div>
+                      <div className="relative">
+                        <div className="flex items-center justify-between mb-1">
+                          <span className="text-xs text-gray-500">50%</span>
+                          <span className="text-xs text-gray-900 font-medium">300</span>
+                        </div>
+                        <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                          <div className="h-full bg-indigo-600 rounded-full" style={{ width: '50%' }}></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               {/* Solicitar demanda extra */}
               <div className="flex justify-center">
-                <button className="flex items-center gap-2 px-6 py-3 border-2 border-indigo-600 text-indigo-600 rounded-lg hover:bg-indigo-50 transition-colors font-medium">
-                  <PlusCircle className="w-5 h-5" />
+                <button 
+                  className="flex items-center gap-2 text-indigo-600 rounded-xl border-2 border-indigo-600 hover:bg-indigo-50 transition-colors"
+                  style={{
+                    height: '76px',
+                    padding: '24px 48px',
+                    gap: '8px',
+                    borderRadius: '12px',
+                    fontFamily: 'Inter',
+                    fontWeight: 600,
+                    fontSize: '15px',
+                    lineHeight: '24px',
+                    letterSpacing: '-0.01em'
+                  }}
+                >
+                  <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fillRule="evenodd" clipRule="evenodd" d="M7.00065 2.33301H21.0007C23.578 2.33301 25.6673 4.42235 25.6673 6.99967V20.9997C25.6673 23.577 23.578 25.6663 21.0007 25.6663H7.00065C4.42332 25.6663 2.33398 23.577 2.33398 20.9997V6.99967C2.33398 4.42235 4.42332 2.33301 7.00065 2.33301ZM14.0007 8.45801C14.4839 8.45801 14.8757 8.84976 14.8757 9.33301V13.1247H18.6673C19.1506 13.1247 19.5423 13.5164 19.5423 13.9997C19.5423 14.4829 19.1506 14.8747 18.6673 14.8747H14.8757V18.6663C14.8757 19.1496 14.4839 19.5413 14.0007 19.5413C13.5174 19.5413 13.1257 19.1496 13.1257 18.6663V14.8747H9.33398C8.85073 14.8747 8.45898 14.4829 8.45898 13.9997C8.45898 13.5164 8.85073 13.1247 9.33398 13.1247H13.1257V9.33301C13.1257 8.84976 13.5174 8.45801 14.0007 8.45801Z" fill="#5E5FF6"/>
+                  </svg>
                   Solicitar demanda extra
                 </button>
               </div>
