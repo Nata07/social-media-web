@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ArrowLeft, Bell, PlusCircle, FileText, Calendar, ChevronDown, Facebook, Instagram, Youtube, X, Check, AlertCircle, Link as LinkIcon } from 'lucide-react';
+import { ArrowLeft, Bell, FileText, Calendar, PlusCircle, Instagram, Facebook, Youtube, ChevronDown, X, AlertCircle, Check, Link as LinkIcon } from 'lucide-react';
+import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
 import { ImageModal } from '../../components/ImageModal';
 import { PostDetailModal } from '../../components/PostDetailModal';
 
@@ -23,7 +24,7 @@ interface Post {
 }
 
 const ClienteDashboard = () => {
-  const [activeTab, setActiveTab] = useState<'inicio' | 'conteudo' | 'demandas' | 'calendario'>('conteudo');
+  const [activeTab, setActiveTab] = useState<'inicio' | 'conteudo' | 'demandas' | 'calendario'>('inicio');
   const [selectedCycle, setSelectedCycle] = useState('Ciclo 1 - 04 Abril a 05 de Maio 2024');
   const [activeStatus, setActiveStatus] = useState<PostStatus>('todos');
   const [imageModalOpen, setImageModalOpen] = useState(false);
@@ -31,12 +32,14 @@ const ClienteDashboard = () => {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [postDetailModalOpen, setPostDetailModalOpen] = useState(false);
   const [selectedPostIndex, setSelectedPostIndex] = useState(0);
+  const [selectedDay, setSelectedDay] = useState<number | null>(null);
+  const [dayModalOpen, setDayModalOpen] = useState(false);
+  const [currentDate, setCurrentDate] = useState(new Date());
 
   // Gerar calendário do mês atual
   const generateCalendar = () => {
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = now.getMonth();
+    const year = currentDate.getFullYear();
+    const month = currentDate.getMonth();
     
     // Primeiro dia do mês
     const firstDay = new Date(year, month, 1);
@@ -92,9 +95,24 @@ const ClienteDashboard = () => {
   };
 
   const calendarDays = generateCalendar();
-  const currentMonth = new Date().toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
-  const monthName = new Date().toLocaleDateString('pt-BR', { month: 'long' });
+  
+  // Obter nome do mês e ano atuais
+  const monthName = currentDate.toLocaleDateString('pt-BR', { month: 'long' });
   const monthNameCapitalized = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+  const yearNumber = currentDate.getFullYear();
+
+  // Funções de navegação do calendário
+  const goToPreviousMonth = () => {
+    setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1));
+  };
+
+  const goToNextMonth = () => {
+    setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1));
+  };
+
+  const goToToday = () => {
+    setCurrentDate(new Date());
+  };
 
   const handleImageClick = (images: string[], index: number = 0) => {
     setSelectedImages(images);
@@ -370,7 +388,7 @@ const ClienteDashboard = () => {
               )}
 
               {/* Name and Social */}
-              <div className="pt-0 sm:pt-12 lg:pt-16 text-center sm:text-left">
+              <div className="pt-0 sm:pt-12 lg:pt-16 text-center sm:text-left w-full sm:w-auto">
                 <div className="flex flex-col sm:flex-row items-center sm:items-center gap-2 sm:gap-4">
                   <h1 className="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900">{cliente.nome}</h1>
                   <div className="flex items-center gap-2 sm:gap-3">
@@ -385,21 +403,39 @@ const ClienteDashboard = () => {
                     </a>
                   </div>
                 </div>
+                
+                {/* Action Buttons - Mobile Only */}
+                <div className="flex lg:hidden items-center gap-2 mt-4 justify-center">
+                  <button className="flex items-center gap-2 px-4 py-2 border border-indigo-600 text-indigo-600 rounded-lg hover:bg-indigo-50 transition-colors text-sm font-medium">
+                    Planejamento
+                  </button>
+                  <button className="flex items-center gap-2 px-4 py-2 border border-indigo-600 text-indigo-600 rounded-lg hover:bg-indigo-50 transition-colors text-sm font-medium">
+                    Google Drive
+                  </button>
+                </div>
               </div>
             </div>
 
-            {/* Right: Cycle Selector */}
-            <div className="relative pt-0 sm:pt-12 lg:pt-16 w-full sm:w-auto">
-              <button className="flex items-center justify-center gap-2 px-3 sm:px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors w-full sm:w-auto">
-                <span className="text-xs sm:text-sm text-gray-700">{selectedCycle}</span>
-                <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-500" />
+            {/* Right: Cycle Selector - Desktop */}
+            <div className="hidden lg:block relative pt-12 lg:pt-16">
+              <button className="flex items-center justify-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                <span className="text-sm text-gray-700">{selectedCycle}</span>
+                <ChevronDown className="w-4 h-4 text-gray-500" />
               </button>
             </div>
           </div>
+
+          {/* Cycle Selector - Mobile (Below everything) */}
+          <div className="lg:hidden flex justify-center mt-4">
+            <button className="flex items-center justify-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors bg-white">
+              <span className="text-sm text-gray-700">{selectedCycle}</span>
+              <ChevronDown className="w-4 h-4 text-gray-500" />
+            </button>
+          </div>
         </div>
 
-        {/* Tabs Navigation */}
-        <div className="px-4 sm:px-8 lg:px-20 border-b-2 border-[#E7E9F0]">
+        {/* Tabs Navigation - Desktop Only */}
+        <div className="hidden lg:block px-4 sm:px-8 lg:px-20 border-b-2 border-[#E7E9F0]">
           <div className="flex items-center justify-between gap-4">
             {/* Tabs */}
             <div className="flex items-center gap-1 overflow-x-auto scrollbar-hide">
@@ -412,17 +448,17 @@ const ClienteDashboard = () => {
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
                     className={`
-                      flex items-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-3 sm:py-4 border-b-2 -mb-[2px] transition-colors relative whitespace-nowrap flex-shrink-0
+                      flex items-center gap-2 px-4 py-4 border-b-2 -mb-[2px] transition-colors relative whitespace-nowrap flex-shrink-0
                       ${isActive 
                         ? 'border-indigo-600 text-indigo-600' 
                         : 'border-transparent text-gray-500 hover:text-gray-700'
                       }
                     `}
                   >
-                    <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                    <span className="text-xs sm:text-sm font-medium">{tab.label}</span>
+                    <Icon className="w-4 h-4" />
+                    <span className="text-sm font-medium">{tab.label}</span>
                     {tab.badge && (
-                      <span className="ml-0.5 sm:ml-1 px-1.5 sm:px-2 py-0.5 bg-[#FF6A55] text-white text-[10px] sm:text-xs font-semibold rounded-full">
+                      <span className="ml-1 px-2 py-0.5 bg-[#FF6A55] text-white text-xs font-semibold rounded-full">
                         {tab.badge}
                       </span>
                     )}
@@ -432,7 +468,7 @@ const ClienteDashboard = () => {
             </div>
 
             {/* Action Buttons */}
-            <div className="hidden lg:flex items-center gap-3 py-2 flex-shrink-0">
+            <div className="flex items-center gap-3 py-2 flex-shrink-0">
               <button className="flex items-center gap-3 px-3 py-1.5 h-9 border-2 border-gray-200 rounded-xl hover:border-indigo-600 hover:bg-indigo-50 transition-colors">
                 <LinkIcon className="w-6 h-6 flex-shrink-0" />
                 <span className="text-indigo-600 font-semibold text-[15px] tracking-[-0.01em] whitespace-nowrap">
@@ -450,11 +486,11 @@ const ClienteDashboard = () => {
         </div>
 
         {/* Tab Content */}
-        <div className="px-4 sm:px-8 lg:px-20 py-6 sm:py-8">
+        <div className="px-4 sm:px-8 lg:px-20 py-6 sm:py-8 pb-24 lg:pb-8">
           {activeTab === 'inicio' && (
-            <div className="space-y-8">
-              {/* Sobre o cliente & Entregas */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="space-y-6 md:space-y-8">
+              {/* Sobre o cliente & Entregas - Desktop */}
+              <div className="hidden lg:grid grid-cols-2 gap-6">
                 {/* Sobre o cliente */}
                 <div className="rounded-xl p-6">
                   <div className="flex items-center gap-2 mb-4">
@@ -493,48 +529,131 @@ const ClienteDashboard = () => {
                 </div>
               </div>
 
-              {/* Stats Cards */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-center">
+              {/* Sobre o cliente & Entregas - Mobile (Accordions) */}
+              <div className="lg:hidden space-y-3">
+                {/* Sobre o cliente - Accordion */}
+                <details className="group">
+                  <summary className="flex items-center justify-between p-4 cursor-pointer list-none">
+                    <div className="flex items-center gap-2">
+                      <div className="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center">
+                        <FileText className="w-5 h-5 text-indigo-600" />
+                      </div>
+                      <h2 className="text-base font-bold text-gray-900">Sobre o cliente</h2>
+                    </div>
+                    <ChevronDown className="w-5 h-5 text-indigo-600 transition-transform group-open:rotate-180" />
+                  </summary>
+                  <div className="px-4 pb-4">
+                    <p className="text-gray-600 text-sm leading-relaxed">
+                      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    </p>
+                  </div>
+                </details>
+
+                {/* Entregas do contrato - Accordion */}
+                <details className="group">
+                  <summary className="flex items-center justify-between p-4 cursor-pointer list-none">
+                    <div className="flex items-center gap-2">
+                      <div className="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center">
+                        <FileText className="w-5 h-5 text-indigo-600" />
+                      </div>
+                      <h2 className="text-base font-bold text-gray-900">Entregas do Contrato</h2>
+                    </div>
+                    <ChevronDown className="w-5 h-5 text-indigo-600 transition-transform group-open:rotate-180" />
+                  </summary>
+                  <div className="px-4 pb-4">
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm text-gray-700">
+                        <span className="text-indigo-600">→</span>
+                        <span>30 stories por mês</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-sm text-gray-700">
+                        <span className="text-indigo-600">→</span>
+                        <span>30 posts por mês</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-sm text-gray-700">
+                        <span className="text-indigo-600">→</span>
+                        <span>Conteúdo estratégico</span>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              {/* Progress Circle - Mobile First, Desktop Last */}
+              <div className="flex items-center justify-center lg:hidden">
+                <div className="relative w-64 h-64">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={[
+                          { name: 'Aprovado', value: 75 },
+                          { name: 'Restante', value: 25 }
+                        ]}
+                        cx="50%"
+                        cy="50%"
+                        startAngle={90}
+                        endAngle={-270}
+                        innerRadius="85%"
+                        outerRadius="95%"
+                        dataKey="value"
+                        stroke="none"
+                      >
+                        <Cell fill="#22c55e" />
+                        <Cell fill="#e5e7eb" />
+                      </Pie>
+                    </PieChart>
+                  </ResponsiveContainer>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center">
+                    <div className="text-5xl font-bold text-green-600">75%</div>
+                    <div className="text-xs text-gray-600 text-center mt-2 px-4 leading-tight">
+                      de conteúdo aprovado<br />do ciclo atual
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Stats Cards - Mobile: 2 cols, Desktop: 2 cards + circle */}
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 items-center">
                 {/* Card 1 */}
-                <div className="rounded-xl p-6 text-center bg-[#5E5FF60D] border border-[#5E5FF626] h-[140px] flex flex-col items-center justify-center">
-                  <div className="text-5xl font-bold text-indigo-600 mb-2">180</div>
-                  <div className="text-sm text-gray-600">
+                <div className="rounded-xl p-4 md:p-6 text-center bg-[#5E5FF60D] border border-[#5E5FF626] h-[120px] md:h-[140px] flex flex-col items-center justify-center">
+                  <div className="text-3xl md:text-5xl font-bold text-indigo-600 mb-1 md:mb-2">180</div>
+                  <div className="text-xs md:text-sm text-gray-600 leading-tight">
                     Total de conteúdos<br />entregues
                   </div>
                 </div>
 
                 {/* Card 2 */}
-                <div className="rounded-xl p-6 text-center bg-[#5E5FF60D] border border-[#5E5FF626] h-[140px] flex flex-col items-center justify-center">
-                  <div className="text-5xl font-bold text-indigo-600 mb-2">64</div>
-                  <div className="text-sm text-gray-600">
+                <div className="rounded-xl p-4 md:p-6 text-center bg-[#5E5FF60D] border border-[#5E5FF626] h-[120px] md:h-[140px] flex flex-col items-center justify-center">
+                  <div className="text-3xl md:text-5xl font-bold text-indigo-600 mb-1 md:mb-2">64</div>
+                  <div className="text-xs md:text-sm text-gray-600 leading-tight">
                     Total de demandas<br />extras
                   </div>
                 </div>
 
-                {/* Card 3 - Progress Circle */}
-                <div className="flex items-center justify-center">
+                {/* Card 3 - Progress Circle - Desktop Only */}
+                <div className="hidden lg:flex items-center justify-center">
                   <div className="relative w-80 h-80">
-                    <svg className="w-full h-full transform -rotate-90">
-                      <circle
-                        cx="160"
-                        cy="160"
-                        r="140"
-                        stroke="#e5e7eb"
-                        strokeWidth="24"
-                        fill="none"
-                      />
-                      <circle
-                        cx="160"
-                        cy="160"
-                        r="140"
-                        stroke="#22c55e"
-                        strokeWidth="24"
-                        fill="none"
-                        strokeDasharray={`${2 * Math.PI * 140}`}
-                        strokeDashoffset={`${2 * Math.PI * 140 * (1 - 0.75)}`}
-                        strokeLinecap="round"
-                      />
-                    </svg>
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Pie
+                          data={[
+                            { name: 'Aprovado', value: 75 },
+                            { name: 'Restante', value: 25 }
+                          ]}
+                          cx="50%"
+                          cy="50%"
+                          startAngle={90}
+                          endAngle={-270}
+                          innerRadius="85%"
+                          outerRadius="95%"
+                          dataKey="value"
+                          stroke="none"
+                        >
+                          <Cell fill="#22c55e" />
+                          <Cell fill="#e5e7eb" />
+                        </Pie>
+                      </PieChart>
+                    </ResponsiveContainer>
                     <div className="absolute inset-0 flex flex-col items-center justify-center">
                       <div className="text-6xl font-bold text-green-600">75%</div>
                       <div className="text-sm text-gray-600 text-center mt-2">
@@ -545,8 +664,8 @@ const ClienteDashboard = () => {
                 </div>
               </div>
 
-              {/* Ciclos entregues e Objetivos do cliente */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Ciclos entregues e Objetivos do cliente - Desktop Only */}
+              <div className="hidden lg:grid grid-cols-2 gap-6">
                 {/* Ciclos entregues */}
                 <div 
                   className="rounded-xl p-6"
@@ -735,14 +854,10 @@ const ClienteDashboard = () => {
               </div>
 
               {/* Solicitar demanda extra */}
-              <div className="flex justify-center">
+              <div className="flex justify-center px-4">
                 <button 
-                  className="flex items-center gap-2 text-indigo-600 rounded-xl border-2 border-indigo-600 hover:bg-indigo-50 transition-colors"
+                  className="w-full md:w-auto flex items-center justify-center gap-2 text-indigo-600 rounded-xl border-2 border-indigo-600 hover:bg-indigo-50 transition-colors py-4 md:py-6 px-8 md:px-12"
                   style={{
-                    height: '76px',
-                    padding: '24px 48px',
-                    gap: '8px',
-                    borderRadius: '12px',
                     fontFamily: 'Inter',
                     fontWeight: 600,
                     fontSize: '15px',
@@ -750,10 +865,10 @@ const ClienteDashboard = () => {
                     letterSpacing: '-0.01em'
                   }}
                 >
-                  <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 md:w-7 md:h-7">
                     <path fillRule="evenodd" clipRule="evenodd" d="M7.00065 2.33301H21.0007C23.578 2.33301 25.6673 4.42235 25.6673 6.99967V20.9997C25.6673 23.577 23.578 25.6663 21.0007 25.6663H7.00065C4.42332 25.6663 2.33398 23.577 2.33398 20.9997V6.99967C2.33398 4.42235 4.42332 2.33301 7.00065 2.33301ZM14.0007 8.45801C14.4839 8.45801 14.8757 8.84976 14.8757 9.33301V13.1247H18.6673C19.1506 13.1247 19.5423 13.5164 19.5423 13.9997C19.5423 14.4829 19.1506 14.8747 18.6673 14.8747H14.8757V18.6663C14.8757 19.1496 14.4839 19.5413 14.0007 19.5413C13.5174 19.5413 13.1257 19.1496 13.1257 18.6663V14.8747H9.33398C8.85073 14.8747 8.45898 14.4829 8.45898 13.9997C8.45898 13.5164 8.85073 13.1247 9.33398 13.1247H13.1257V9.33301C13.1257 8.84976 13.5174 8.45801 14.0007 8.45801Z" fill="#5E5FF6"/>
                   </svg>
-                  Solicitar demanda extra
+                  <span className="text-sm md:text-base">Solicitar demanda extra</span>
                 </button>
               </div>
             </div>
@@ -1218,8 +1333,8 @@ const ClienteDashboard = () => {
 
           {activeTab === 'calendario' && (
             <div className="space-y-6">
-              {/* Categorias da publicação */}
-              <div className="flex items-center gap-2 mb-6">
+              {/* Categorias da publicação - Desktop Only */}
+              <div className="hidden lg:flex items-center gap-2 mb-6">
                 <div className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path fillRule="evenodd" clipRule="evenodd" d="M12.5751 3.50011C11.4036 3.41786 10.2476 3.85219 9.41071 4.68911L2.84535 11.2545C1.26201 12.8378 1.24479 15.3877 2.80688 16.9498L7.04952 21.1924C8.61162 22.7545 11.1615 22.7373 12.7448 21.154L19.3102 14.5886C20.1471 13.7517 20.5814 12.5958 20.4992 11.4242L20.2209 7.45987C20.0819 5.48041 18.5189 3.91741 16.5394 3.77844L12.5751 3.50011ZM13.4134 10.5859C14.1945 11.367 15.4608 11.367 16.2418 10.5859C17.0229 9.80485 17.0229 8.53852 16.2418 7.75748C15.4608 6.97643 14.1945 6.97643 13.4134 7.75748C12.6324 8.53852 12.6324 9.80485 13.4134 10.5859Z" fill="#5E5FF6"/>
@@ -1228,8 +1343,8 @@ const ClienteDashboard = () => {
                 <h2 className="text-lg font-bold text-gray-900">Categorias da publicação:</h2>
               </div>
 
-              {/* Tags de Categorias */}
-              <div className="flex flex-wrap items-center gap-4 mb-8">
+              {/* Tags de Categorias - Desktop Only */}
+              <div className="hidden lg:flex flex-wrap items-center gap-4 mb-8">
                 {Object.entries(categoriaConfig).map(([key, config]) => (
                   <div key={key} className="flex items-center gap-2">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1240,8 +1355,135 @@ const ClienteDashboard = () => {
                 ))}
               </div>
 
-              {/* Calendário */}
-              <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+              {/* Mobile Calendar View */}
+              <div className="lg:hidden space-y-4">
+                {/* Categorias - Mobile */}
+                <div className="flex items-center gap-2 px-4">
+                  <div className="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path fillRule="evenodd" clipRule="evenodd" d="M12.5751 3.50011C11.4036 3.41786 10.2476 3.85219 9.41071 4.68911L2.84535 11.2545C1.26201 12.8378 1.24479 15.3877 2.80688 16.9498L7.04952 21.1924C8.61162 22.7545 11.1615 22.7373 12.7448 21.154L19.3102 14.5886C20.1471 13.7517 20.5814 12.5958 20.4992 11.4242L20.2209 7.45987C20.0819 5.48041 18.5189 3.91741 16.5394 3.77844L12.5751 3.50011ZM13.4134 10.5859C14.1945 11.367 15.4608 11.367 16.2418 10.5859C17.0229 9.80485 17.0229 8.53852 16.2418 7.75748C15.4608 6.97643 14.1945 6.97643 13.4134 7.75748C12.6324 8.53852 12.6324 9.80485 13.4134 10.5859Z" fill="#5E5FF6"/>
+                    </svg>
+                  </div>
+                  <h2 className="text-base font-bold text-gray-900">Categorias da publicação:</h2>
+                </div>
+
+                {/* Tags de Categorias - Mobile */}
+                <div className="flex flex-wrap items-center gap-3 px-4">
+                  {Object.entries(categoriaConfig).map(([key, config]) => (
+                    <div key={key} className="flex items-center gap-1.5">
+                      <div className="w-3 h-3 rounded-full" style={{ backgroundColor: config.color }}></div>
+                      <span className="text-xs font-medium text-gray-700">{config.label}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Month Navigation */}
+                <div className="flex items-center justify-between px-4 py-4">
+                  <button 
+                    onClick={goToPreviousMonth}
+                    className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                  >
+                    <ChevronDown className="w-5 h-5 text-gray-600 rotate-90" />
+                  </button>
+                  <button 
+                    onClick={goToToday}
+                    className="text-center hover:bg-gray-50 px-4 py-2 rounded-lg transition-colors"
+                  >
+                    <h2 className="text-lg font-semibold text-gray-900">{monthNameCapitalized}</h2>
+                    <p className="text-sm text-gray-500">{yearNumber}</p>
+                  </button>
+                  <button 
+                    onClick={goToNextMonth}
+                    className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                  >
+                    <ChevronDown className="w-5 h-5 text-gray-600 -rotate-90" />
+                  </button>
+                </div>
+
+                {/* Calendar Grid - Mobile */}
+                <div className="bg-white rounded-xl overflow-hidden">
+                  {/* Days Header */}
+                  <div className="grid grid-cols-7 border-b border-gray-200 bg-gray-50">
+                    {['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sab', 'Dom'].map((dia) => (
+                      <div key={dia} className="p-2 text-center text-xs font-medium text-gray-500">
+                        {dia}
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Days Grid */}
+                  <div className="grid grid-cols-7">
+                    {calendarDays.map((dayInfo, index) => {
+                      const dayPosts = posts.filter(p => p.dia === dayInfo.day && dayInfo.isCurrentMonth);
+                      const hasContent = dayPosts.length > 0;
+                      const isSelected = selectedDay === dayInfo.day;
+                      
+                      return (
+                        <button
+                          key={`day-${index}`}
+                          onClick={() => {
+                            if (dayInfo.isCurrentMonth && hasContent) {
+                              setSelectedDay(dayInfo.day);
+                              setDayModalOpen(true);
+                            }
+                          }}
+                          className={`
+                            relative p-2 min-h-[60px] border-r border-b border-gray-100 flex flex-col items-center justify-start
+                            ${!dayInfo.isCurrentMonth ? 'bg-gray-50' : 'bg-white'}
+                            ${hasContent && dayInfo.isCurrentMonth ? 'cursor-pointer hover:bg-indigo-50' : ''}
+                            ${isSelected ? 'bg-indigo-100' : ''}
+                          `}
+                          disabled={!dayInfo.isCurrentMonth}
+                        >
+                          <span className={`
+                            text-sm font-medium mb-1
+                            ${!dayInfo.isCurrentMonth ? 'text-gray-300' : isSelected ? 'text-indigo-600 font-bold' : 'text-gray-900'}
+                            ${hasContent && dayInfo.isCurrentMonth ? 'bg-indigo-600 text-white w-7 h-7 rounded-full flex items-center justify-center' : ''}
+                          `}>
+                            {dayInfo.day}
+                          </span>
+                          {hasContent && dayInfo.isCurrentMonth && (
+                            <div className="flex gap-0.5 flex-wrap justify-center">
+                              {dayPosts.slice(0, 3).map((post, i) => (
+                                <div
+                                  key={i}
+                                  className="w-1.5 h-1.5 rounded-full"
+                                  style={{ backgroundColor: categoriaConfig[post.categoria].color }}
+                                />
+                              ))}
+                            </div>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              {/* Calendário - Desktop Only */}
+              <div className="hidden lg:block bg-white rounded-xl border border-gray-200 overflow-hidden">
+                {/* Month Navigation - Desktop */}
+                <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 bg-gray-50">
+                  <button 
+                    onClick={goToPreviousMonth}
+                    className="p-2 hover:bg-white rounded-lg transition-colors"
+                  >
+                    <ChevronDown className="w-5 h-5 text-gray-600 rotate-90" />
+                  </button>
+                  <button 
+                    onClick={goToToday}
+                    className="text-center hover:bg-white px-4 py-2 rounded-lg transition-colors"
+                  >
+                    <h2 className="text-lg font-bold text-gray-900">{monthNameCapitalized} {yearNumber}</h2>
+                  </button>
+                  <button 
+                    onClick={goToNextMonth}
+                    className="p-2 hover:bg-white rounded-lg transition-colors"
+                  >
+                    <ChevronDown className="w-5 h-5 text-gray-600 -rotate-90" />
+                  </button>
+                </div>
+
                 {/* Header do Calendário */}
                 <div className="grid grid-cols-7 border-b border-gray-200">
                   {['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'].map((dia) => (
@@ -1318,6 +1560,114 @@ const ClienteDashboard = () => {
         isOpen={postDetailModalOpen}
         onClose={() => setPostDetailModalOpen(false)}
       />
+
+      {/* Day Posts Modal - Mobile Only */}
+      {dayModalOpen && selectedDay && (
+        <div className="lg:hidden fixed inset-0 bg-black/50 z-[60] flex items-end" onClick={() => setDayModalOpen(false)}>
+          <div 
+            className="bg-white rounded-t-[32px] w-full h-[50vh] flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="sticky top-0 bg-white rounded-t-[32px] px-6 pt-3 pb-4">
+              {/* Handle bar */}
+              <div className="w-12 h-1 bg-gray-300 rounded-full mx-auto mb-4"></div>
+              
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-2xl font-normal text-gray-500">{monthNameCapitalized}</h3>
+                </div>
+                <div className="text-5xl font-normal text-gray-900">{selectedDay}</div>
+              </div>
+              
+              {/* Divider */}
+              <div className="h-px bg-gray-200 mt-4"></div>
+            </div>
+
+            {/* Posts List */}
+            <div className="flex-1 overflow-y-auto px-6 pb-6">
+              <div className="space-y-3 pt-4">
+                {posts
+                  .filter(p => p.dia === selectedDay)
+                  .map((post) => (
+                    <div
+                      key={post.id}
+                      className="rounded-2xl p-4 flex items-center gap-3 cursor-pointer active:opacity-80 transition-opacity"
+                      style={{ 
+                        backgroundColor: categoriaConfig[post.categoria].color + '20'
+                      }}
+                      onClick={() => {
+                        setDayModalOpen(false);
+                        handlePostDetailClick(posts.indexOf(post));
+                      }}
+                    >
+                      <img 
+                        src={post.imagem} 
+                        alt="" 
+                        className="w-16 h-16 rounded-xl object-cover flex-shrink-0"
+                      />
+                      <div className="flex-1 min-w-0">
+                        <div className="text-base font-semibold text-gray-900 mb-0.5">{post.hora}</div>
+                        <div className="text-sm text-gray-700">{post.categoria}</div>
+                      </div>
+                      <div className="flex-shrink-0">
+                        {post.redeSocial === 'instagram' && (
+                          <div className="w-10 h-10 bg-gradient-to-br from-purple-600 via-pink-600 to-orange-500 rounded-full flex items-center justify-center shadow-sm">
+                            <Instagram className="w-5 h-5 text-white" />
+                          </div>
+                        )}
+                        {post.redeSocial === 'facebook' && (
+                          <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center shadow-sm">
+                            <Facebook className="w-5 h-5 text-white fill-current" />
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                {posts.filter(p => p.dia === selectedDay).length === 0 && (
+                  <div className="text-center py-12 text-gray-500">
+                    Nenhum post agendado para este dia
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Bottom Navigation - Mobile Only */}
+      <nav className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50 safe-area-bottom">
+        <div className="flex items-center justify-around px-2 py-2">
+          {tabs.map((tab) => {
+            const Icon = tab.icon;
+            const isActive = activeTab === tab.id;
+            
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`
+                  flex flex-col items-center justify-center gap-1 px-3 py-2 rounded-lg transition-colors relative min-w-[60px]
+                  ${isActive 
+                    ? 'text-indigo-600' 
+                    : 'text-gray-500'
+                  }
+                `}
+              >
+                <div className="relative">
+                  <Icon className="w-6 h-6" />
+                  {tab.badge && (
+                    <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#FF6A55] text-white text-[10px] font-bold rounded-full flex items-center justify-center">
+                      {tab.badge}
+                    </span>
+                  )}
+                </div>
+                <span className="text-[10px] font-medium leading-tight">{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
     </div>
   );
 };
