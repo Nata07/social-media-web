@@ -2,21 +2,39 @@ import { useState } from 'react';
 import Login from './Login';
 import ClienteDashboard from './pages/cliente/ClienteDashboard';
 
+type View = 'login' | 'dashboard';
+
 function App() {
-  // Temporário: toggle entre Login e Dashboard para visualizar
-  const [showDashboard, setShowDashboard] = useState(false);
+  const [currentView, setCurrentView] = useState<View>('login');
 
   return (
     <div>
-      {/* Botão temporário para alternar entre telas */}
-      <button
-        onClick={() => setShowDashboard(!showDashboard)}
-        className="fixed top-4 right-4 z-50 px-4 py-2 bg-purple-600 text-white rounded-lg shadow-lg hover:bg-purple-700 transition-colors text-sm font-medium"
-      >
-        {showDashboard ? '← Voltar para Login' : 'Ver Dashboard Cliente →'}
-      </button>
+      {/* Botões temporários para alternar entre telas */}
+      <div className="fixed top-4 right-4 z-50 flex gap-2">
+        <button
+          onClick={() => setCurrentView('login')}
+          className={`px-4 py-2 rounded-lg shadow-lg transition-colors text-sm font-medium ${
+            currentView === 'login' 
+              ? 'bg-purple-600 text-white' 
+              : 'bg-white text-purple-600 border border-purple-600'
+          }`}
+        >
+          Login
+        </button>
+        <button
+          onClick={() => setCurrentView('dashboard')}
+          className={`px-4 py-2 rounded-lg shadow-lg transition-colors text-sm font-medium ${
+            currentView === 'dashboard' 
+              ? 'bg-purple-600 text-white' 
+              : 'bg-white text-purple-600 border border-purple-600'
+          }`}
+        >
+          Dashboard Cliente
+        </button>
+      </div>
 
-      {showDashboard ? <ClienteDashboard /> : <Login />}
+      {currentView === 'login' && <Login />}
+      {currentView === 'dashboard' && <ClienteDashboard />}
     </div>
   );
 }

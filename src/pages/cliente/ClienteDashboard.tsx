@@ -1,10 +1,26 @@
 import { useState } from 'react';
-import { Bell, ChevronDown, ArrowLeft, FileText, Calendar, PlusCircle, Facebook, Instagram, Youtube } from 'lucide-react';
+import { Bell, ChevronDown, ArrowLeft, FileText, Calendar, PlusCircle, Facebook, Instagram, Youtube, Check, X, AlertCircle } from 'lucide-react';
 import LinkIcon from '../../components/icons/LinkIcon';
+
+type PostStatus = 'em_aprovacao' | 'reprovados' | 'em_ajuste' | 'aprovado' | 'todos';
+
+interface Post {
+  id: string;
+  data: string;
+  hora: string;
+  diaSemana: string;
+  redeSocial: 'facebook' | 'instagram' | 'tiktok' | 'linkedin';
+  status: 'em_aprovacao' | 'reprovados' | 'em_ajuste' | 'aprovado';
+  imagem: string;
+  legenda: string;
+  tipo: 'Reels' | 'Post' | 'Story';
+  tags: string[];
+}
 
 const ClienteDashboard = () => {
   const [activeTab, setActiveTab] = useState('inicio');
   const [selectedCycle, setSelectedCycle] = useState('Ciclo 1 - 04 Abril a 05 de Maio 2024');
+  const [activeStatus, setActiveStatus] = useState<PostStatus>('todos');
 
   // Dados mockados do cliente
   const cliente = {
@@ -17,6 +33,53 @@ const ClienteDashboard = () => {
       youtube: 'https://youtube.com',
     }
   };
+
+  const statusConfig = {
+    em_aprovacao: { label: 'Em aprovação', color: '#5E5FF6', bgColor: '#5E5FF60D', bgSelected: 'rgba(94, 95, 246, 0.05)', count: 10 },
+    reprovados: { label: 'Reprovados', color: '#E43434', bgColor: '#E434340D', bgSelected: 'rgba(228, 52, 52, 0.05)', count: 2 },
+    em_ajuste: { label: 'Em ajuste', color: '#F0AC28', bgColor: '#F0AC280D', bgSelected: 'rgba(240, 172, 40, 0.05)', count: 5 },
+    aprovado: { label: 'Aprovado', color: '#50B421', bgColor: '#50B4210D', bgSelected: 'rgba(80, 180, 33, 0.05)', count: 15 },
+    todos: { label: 'Todos os conteúdos', color: '#323232', bgColor: '#3232320D', bgSelected: 'rgba(50, 50, 50, 0.05)', count: 32 },
+  };
+
+  const posts: Post[] = [
+    {
+      id: '1',
+      data: '01/04',
+      hora: '18h',
+      diaSemana: 'Seg',
+      redeSocial: 'facebook',
+      status: 'em_aprovacao',
+      imagem: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400',
+      legenda: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+      tipo: 'Reels',
+      tags: ['Promocional', 'Trend'],
+    },
+    {
+      id: '2',
+      data: '01/04',
+      hora: '18h',
+      diaSemana: 'Seg',
+      redeSocial: 'facebook',
+      status: 'em_aprovacao',
+      imagem: 'https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=400',
+      legenda: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      tipo: 'Reels',
+      tags: ['Promocional', 'Trend'],
+    },
+    {
+      id: '3',
+      data: '02/04',
+      hora: '14h',
+      diaSemana: 'Ter',
+      redeSocial: 'instagram',
+      status: 'aprovado',
+      imagem: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=400',
+      legenda: 'Conteúdo aprovado para publicação.',
+      tipo: 'Post',
+      tags: ['Trend'],
+    },
+  ];
 
   const tabs = [
     { id: 'inicio', label: 'Início', icon: FileText },
@@ -150,7 +213,7 @@ const ClienteDashboard = () => {
                     <Icon className="w-4 h-4" />
                     <span className="text-sm font-medium">{tab.label}</span>
                     {tab.badge && (
-                      <span className="ml-1 px-2 py-0.5 bg-red-500 text-white text-xs font-semibold rounded-full">
+                      <span className="ml-1 px-2 py-0.5 bg-[#FF6A55] text-white text-xs font-semibold rounded-full">
                         {tab.badge}
                       </span>
                     )}
@@ -284,8 +347,201 @@ const ClienteDashboard = () => {
           )}
 
           {activeTab === 'conteudo' && (
-            <div className="text-center py-12">
-              <p className="text-gray-500">Conteúdo em desenvolvimento...</p>
+            <div className="flex flex-col lg:flex-row gap-8 justify-between">
+              {/* Coluna Esquerda - Status da Publicação */}
+              <div className="flex-1 max-w-3xl">
+                <div className="flex items-center gap-2 mb-6">
+                  <div className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center">
+                    <div className="w-4 h-4 bg-indigo-600 rounded-full"></div>
+                  </div>
+                  <h2 className="text-lg font-bold text-gray-900">Status da publicação:</h2>
+                </div>
+
+                {/* Tabs de Status */}
+                <div className="flex items-center gap-1 mb-6 overflow-x-auto">
+                  {Object.entries(statusConfig).map(([key, config], index) => (
+                    <>
+                      <button
+                        key={key}
+                        onClick={() => setActiveStatus(key as PostStatus)}
+                        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap flex-shrink-0"
+                        style={
+                          activeStatus === key 
+                            ? { 
+                                color: config.color,
+                                backgroundColor: config.bgSelected,
+                                fontFamily: 'Inter',
+                                fontWeight: 600,
+                                fontSize: '14px',
+                                lineHeight: '24px',
+                                letterSpacing: '-0.01em',
+                                verticalAlign: 'middle'
+                              }
+                            : { 
+                                color: config.color,
+                                fontFamily: 'Inter',
+                                fontWeight: 600,
+                                fontSize: '14px',
+                                lineHeight: '24px',
+                                letterSpacing: '-0.01em',
+                                verticalAlign: 'middle'
+                              }
+                        }
+                      >
+                        <span>{config.label}</span>
+                        <span 
+                          className="bg-[#FF6A55] text-white rounded-full flex items-center justify-center flex-shrink-0"
+                          style={{
+                            width: '24px',
+                            height: '24px',
+                            fontFamily: 'Inter',
+                            fontWeight: 700,
+                            fontSize: '12px',
+                            lineHeight: '16px',
+                            letterSpacing: '-0.01em'
+                          }}
+                        >
+                          {config.count}
+                        </span>
+                      </button>
+                      {index < Object.entries(statusConfig).length - 1 && (
+                        <div className="h-6 w-[2px] bg-[#E7E9F0] flex-shrink-0"></div>
+                      )}
+                    </>
+                  ))}
+                </div>
+
+                {/* Lista de Posts */}
+                <div className="space-y-6">
+                  {posts.filter(p => activeStatus === 'todos' || p.status === activeStatus).map((post) => (
+                    <div 
+                      key={post.id}
+                      className="bg-[#A5A1B20D] border-2 border-[#D5D9E780] rounded-xl p-5"
+                    >
+                      {/* Header */}
+                      <div className="flex items-center justify-between mb-4">
+                        <div className="flex items-center gap-2">
+                          <span className="text-sm text-gray-700 font-medium">
+                            {post.data} • {post.diaSemana} - {post.hora}
+                          </span>
+                          {post.redeSocial === 'facebook' && <Facebook className="w-5 h-5 text-blue-600" />}
+                          {post.redeSocial === 'instagram' && <Instagram className="w-5 h-5 text-pink-600" />}
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <span 
+                            className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold text-white"
+                            style={{ 
+                              backgroundColor: statusConfig[post.status].color
+                            }}
+                          >
+                            {statusConfig[post.status].label}
+                          </span>
+                          <button className="flex items-center gap-1 text-indigo-600 text-sm font-medium">
+                            Ver detalhes →
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="border-t-2 border-[#D5D9E780] my-4"></div>
+
+                      {/* Conteúdo */}
+                      <div className="flex flex-col md:flex-row gap-5">
+                        <div className="relative flex-shrink-0">
+                          <img 
+                            src={post.imagem} 
+                            alt="Post" 
+                            className="w-full md:w-[238px] h-[238px] object-cover rounded-lg"
+                          />
+                          <div className="absolute bottom-3 right-3 bg-black/70 text-white px-2 py-1 rounded text-xs">
+                            {post.tipo}
+                          </div>
+                        </div>
+
+                        <div className="flex-1 flex flex-col min-w-0">
+                          <div className="mb-4">
+                            <h3 className="font-bold text-gray-900 mb-2">📄 Legenda da publicação:</h3>
+                            <p className="text-sm text-gray-600 line-clamp-4">{post.legenda}</p>
+                            <button className="text-indigo-600 text-sm font-medium mt-1">Ver mais</button>
+                          </div>
+
+                          <div className="flex flex-wrap gap-2 mb-4">
+                            {post.tags.map((tag, i) => (
+                              <span key={i} className="px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-xs whitespace-nowrap">
+                                🏷️ {tag}
+                              </span>
+                            ))}
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-2 mt-auto">
+                            <button className="flex items-center gap-2 px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg text-sm font-medium whitespace-nowrap">
+                              <X className="w-4 h-4" /> Reprovar
+                            </button>
+                            <button className="flex items-center gap-2 px-3 py-2 text-yellow-600 hover:bg-yellow-50 rounded-lg text-sm font-medium whitespace-nowrap">
+                              <AlertCircle className="w-4 h-4" /> Solicitar ajustes
+                            </button>
+                            <button className="flex items-center gap-2 px-3 py-2 bg-green-600 text-white hover:bg-green-700 rounded-lg text-sm font-medium whitespace-nowrap ml-auto">
+                              <Check className="w-4 h-4" /> Aprovar
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Coluna Direita - Feed do Instagram */}
+              <div className="lg:sticky lg:top-8 lg:self-start flex-shrink-0 w-full lg:w-[390px]">
+                <div className="flex items-center gap-2 mb-6">
+                  <div className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center">
+                    <Instagram className="w-4 h-4 text-indigo-600" />
+                  </div>
+                  <h2 className="text-lg font-bold text-gray-900">Visualização do Feed</h2>
+                </div>
+
+                <div className="bg-white rounded-2xl shadow-lg overflow-hidden w-full">
+                  <div className="bg-white border-b px-4 py-6 flex items-center justify-between">
+                    <span 
+                      style={{
+                        fontFamily: 'Inter',
+                        fontWeight: 700,
+                        fontSize: '21px',
+                        lineHeight: '100%',
+                        letterSpacing: '0%',
+                        verticalAlign: 'middle'
+                      }}
+                    >
+                      🔒 dondigital
+                    </span>
+                    <div className="flex gap-2 text-xs">📶 🔋</div>
+                  </div>
+
+                  <div className="pt-[34px]">
+                    <div className="grid grid-cols-3 gap-1 p-1">
+                    {posts.filter(p => p.status === 'aprovado').map((post, i) => (
+                      <div key={i} className="relative aspect-square">
+                        <img src={post.imagem} alt="" className="w-full h-full object-cover" />
+                        <div className="absolute top-2 right-2 w-5 h-5 bg-white/90 rounded flex items-center justify-center text-xs">
+                          📹
+                        </div>
+                      </div>
+                    ))}
+                    {Array.from({ length: 9 }).map((_, i) => (
+                      <div key={`m-${i}`} className="relative aspect-square bg-gray-200">
+                        <img 
+                          src={`https://images.unsplash.com/photo-${1506905925346 + i}?w=200`}
+                          alt=""
+                          className="w-full h-full object-cover"
+                          onError={(e) => {
+                            (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=200';
+                          }}
+                        />
+                      </div>
+                    ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           )}
 
